@@ -1,0 +1,1259 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ============================================================================
+   TERMINAL LUXE DESIGN SYSTEM
+   Bloomberg Terminal meets Patek Philippe advertisement
+   ============================================================================ */
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   THEME CONFIGURATION
+   ============================================================================ */
+
+@theme inline {
+  /* Typography */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Syne", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Core Noir Palette */
+  --color-noir-950: #080809;
+  --color-noir-900: #0c0d0f;
+  --color-noir-800: #111214;
+  --color-noir-700: #18191c;
+  --color-noir-600: #1f2124;
+  --color-noir-500: #2a2c30;
+  --color-noir-400: #3d4046;
+  --color-noir-300: #5a5e66;
+  --color-noir-200: #8b9099;
+  --color-noir-100: #c4c8d0;
+
+  /* Copper/Rose Gold Accents */
+  --color-copper-600: #8f5a28;
+  --color-copper-500: #b87333;
+  --color-copper-400: #cd7f32;
+  --color-copper-300: #da9857;
+  --color-copper-200: #e7b882;
+  --color-copper-100: #f4d9b3;
+
+  /* Trading Colors */
+  --color-profit-500: #059669;
+  --color-profit-400: #10b981;
+  --color-profit-300: #34d399;
+  --color-loss-500: #dc2626;
+  --color-loss-400: #ef4444;
+  --color-loss-300: #f87171;
+
+  /* Semantic Colors */
+  --color-background: var(--color-noir-950);
+  --color-foreground: var(--color-noir-100);
+  --color-card: var(--color-noir-900);
+  --color-card-foreground: var(--color-noir-100);
+  --color-popover: var(--color-noir-800);
+  --color-popover-foreground: var(--color-noir-100);
+  --color-primary: var(--color-copper-400);
+  --color-primary-foreground: var(--color-noir-950);
+  --color-secondary: var(--color-noir-700);
+  --color-secondary-foreground: var(--color-noir-100);
+  --color-muted: var(--color-noir-800);
+  --color-muted-foreground: var(--color-noir-300);
+  --color-accent: var(--color-copper-500);
+  --color-accent-foreground: var(--color-noir-950);
+  --color-destructive: var(--color-loss-400);
+  --color-border: var(--color-noir-700);
+  --color-input: var(--color-noir-700);
+  --color-ring: var(--color-copper-400);
+
+  /* Chart Colors */
+  --color-chart-1: var(--color-copper-400);
+  --color-chart-2: var(--color-profit-400);
+  --color-chart-3: var(--color-copper-300);
+  --color-chart-4: var(--color-loss-400);
+  --color-chart-5: #8b5cf6;
+
+  /* Sidebar */
+  --color-sidebar: var(--color-noir-950);
+  --color-sidebar-foreground: var(--color-noir-100);
+  --color-sidebar-primary: var(--color-copper-400);
+  --color-sidebar-primary-foreground: var(--color-noir-950);
+  --color-sidebar-accent: var(--color-noir-800);
+  --color-sidebar-accent-foreground: var(--color-noir-100);
+  --color-sidebar-border: var(--color-noir-700);
+  --color-sidebar-ring: var(--color-copper-400);
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* ============================================================================
+   BASE STYLES
+   ============================================================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-noir-950 text-noir-100 antialiased;
+    font-family: var(--font-sans);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(205, 127, 50, 0.3);
+    color: var(--color-copper-100);
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-noir-900);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-noir-600);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-copper-500);
+  }
+
+  /* Focus States */
+  *:focus-visible {
+    outline: 2px solid var(--color-copper-400);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================================ */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Display Headers - Editorial Style */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Mono Numbers - Terminal Style */
+.text-mono-xl {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.text-mono-lg {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.text-mono-md {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.text-mono-sm {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.text-mono-xs {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Tabular Numbers */
+.tabular-nums {
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* ============================================================================
+   GRAIN & TEXTURE EFFECTS
+   ============================================================================ */
+
+/* Grain Overlay */
+.grain {
+  position: relative;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.grain-heavy::before {
+  opacity: 0.06;
+}
+
+.grain-light::before {
+  opacity: 0.015;
+}
+
+/* Noise texture for cards */
+.texture-noise {
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+/* ============================================================================
+   GLASS MORPHISM
+   ============================================================================ */
+
+.glass {
+  background: rgba(12, 13, 15, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(184, 115, 51, 0.1);
+}
+
+.glass-heavy {
+  background: rgba(12, 13, 15, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(184, 115, 51, 0.15);
+}
+
+.glass-light {
+  background: rgba(17, 18, 20, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(184, 115, 51, 0.05);
+}
+
+/* ============================================================================
+   GRADIENT UTILITIES
+   ============================================================================ */
+
+/* Copper Gradients */
+.gradient-copper {
+  background: linear-gradient(135deg, var(--color-copper-500) 0%, var(--color-copper-400) 50%, var(--color-copper-300) 100%);
+}
+
+.gradient-copper-text {
+  background: linear-gradient(135deg, var(--color-copper-300) 0%, var(--color-copper-400) 50%, var(--color-copper-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Noir Gradients */
+.gradient-noir {
+  background: linear-gradient(180deg, var(--color-noir-800) 0%, var(--color-noir-950) 100%);
+}
+
+.gradient-noir-radial {
+  background: radial-gradient(ellipse at top, var(--color-noir-800) 0%, var(--color-noir-950) 70%);
+}
+
+/* Mesh Gradient Background */
+.gradient-mesh {
+  background:
+    radial-gradient(at 40% 20%, rgba(184, 115, 51, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(205, 127, 50, 0.05) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(218, 152, 87, 0.04) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(184, 115, 51, 0.06) 0px, transparent 50%),
+    var(--color-noir-900);
+}
+
+/* ============================================================================
+   ANIMATED GRADIENT BORDERS
+   ============================================================================ */
+
+.border-gradient {
+  position: relative;
+  background: var(--color-noir-900);
+  border-radius: var(--radius-lg);
+}
+
+.border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--color-copper-500),
+    var(--color-copper-400),
+    var(--color-copper-300),
+    var(--color-copper-400),
+    var(--color-copper-500)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.border-gradient-animated::before {
+  background-size: 300% 300%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Glow border on hover */
+.border-glow {
+  position: relative;
+}
+
+.border-glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    transparent,
+    rgba(205, 127, 50, 0.3),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  filter: blur(8px);
+}
+
+.border-glow:hover::after {
+  opacity: 1;
+}
+
+/* ============================================================================
+   P&L STYLING
+   ============================================================================ */
+
+.pnl-positive {
+  color: var(--color-profit-400);
+}
+
+.pnl-negative {
+  color: var(--color-loss-400);
+}
+
+.pnl-neutral {
+  color: var(--color-noir-300);
+}
+
+/* P&L Flash Animations */
+@keyframes flash-profit {
+  0% {
+    background-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+@keyframes flash-loss {
+  0% {
+    background-color: rgba(239, 68, 68, 0.4);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.pnl-flash-up {
+  animation: flash-profit 0.6s ease-out;
+}
+
+.pnl-flash-down {
+  animation: flash-loss 0.6s ease-out;
+}
+
+/* P&L Badge Glow */
+.pnl-glow-positive {
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+}
+
+.pnl-glow-negative {
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+}
+
+/* ============================================================================
+   STATUS INDICATORS
+   ============================================================================ */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 8px 2px currentColor;
+  }
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot-live {
+  background: var(--color-profit-400);
+  animation: pulse-glow 2s ease-in-out infinite;
+  color: var(--color-profit-400);
+}
+
+.status-dot-offline {
+  background: var(--color-loss-400);
+}
+
+.status-dot-connecting {
+  background: var(--color-copper-400);
+  animation: pulse-glow 1s ease-in-out infinite;
+  color: var(--color-copper-400);
+}
+
+/* ============================================================================
+   STAGGERED REVEAL ANIMATIONS
+   ============================================================================ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slide-in-right 0.5s ease-out forwards;
+}
+
+.animate-slide-left {
+  animation: slide-in-left 0.5s ease-out forwards;
+}
+
+/* Stagger delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+
+/* Initial state for staggered elements */
+.stagger-item {
+  opacity: 0;
+}
+
+/* ============================================================================
+   NUMBER TICKER ANIMATION
+   ============================================================================ */
+
+@keyframes ticker-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ticker-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.ticker-digit {
+  display: inline-block;
+  animation: ticker-up 0.3s ease-out forwards;
+}
+
+.ticker-digit-down {
+  animation: ticker-down 0.3s ease-out forwards;
+}
+
+/* ============================================================================
+   HOVER TRANSFORMATIONS
+   ============================================================================ */
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(205, 127, 50, 0.15);
+}
+
+/* ============================================================================
+   AG GRID TERMINAL LUXE THEME
+   ============================================================================ */
+
+.ag-theme-terminal-luxe {
+  /* Core Colors */
+  --ag-background-color: var(--color-noir-900);
+  --ag-foreground-color: var(--color-noir-100);
+  --ag-border-color: var(--color-noir-700);
+
+  /* Header */
+  --ag-header-background-color: var(--color-noir-800);
+  --ag-header-foreground-color: var(--color-noir-200);
+  --ag-header-cell-hover-background-color: var(--color-noir-700);
+
+  /* Rows */
+  --ag-odd-row-background-color: var(--color-noir-900);
+  --ag-row-hover-color: rgba(184, 115, 51, 0.08);
+  --ag-selected-row-background-color: rgba(184, 115, 51, 0.15);
+  --ag-row-border-color: var(--color-noir-800);
+
+  /* Cells */
+  --ag-cell-horizontal-padding: 12px;
+  --ag-range-selection-border-color: var(--color-copper-400);
+  --ag-range-selection-background-color: rgba(184, 115, 51, 0.1);
+
+  /* Typography */
+  --ag-font-family: var(--font-mono);
+  --ag-font-size: 12px;
+
+  /* Sizing */
+  --ag-header-height: 36px;
+  --ag-row-height: 32px;
+  --ag-grid-size: 4px;
+
+  /* Borders */
+  --ag-borders: solid 1px;
+  --ag-border-radius: var(--radius-sm);
+
+  /* Accent */
+  --ag-input-focus-border-color: var(--color-copper-400);
+  --ag-checkbox-checked-color: var(--color-copper-400);
+  --ag-toggle-button-on-background-color: var(--color-copper-400);
+}
+
+/* Header styling */
+.ag-theme-terminal-luxe .ag-header {
+  border-bottom: 1px solid var(--color-copper-500);
+  background: linear-gradient(180deg, var(--color-noir-800) 0%, var(--color-noir-900) 100%);
+}
+
+.ag-theme-terminal-luxe .ag-header-cell {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-noir-300);
+}
+
+.ag-theme-terminal-luxe .ag-header-cell:hover {
+  color: var(--color-copper-400);
+}
+
+/* Cell styling */
+.ag-theme-terminal-luxe .ag-cell {
+  display: flex;
+  align-items: center;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Row hover with copper accent */
+.ag-theme-terminal-luxe .ag-row:hover {
+  background: linear-gradient(90deg, transparent 0%, rgba(184, 115, 51, 0.06) 50%, transparent 100%);
+}
+
+/* Selected row */
+.ag-theme-terminal-luxe .ag-row-selected {
+  border-left: 2px solid var(--color-copper-400);
+}
+
+/* Pinned columns */
+.ag-theme-terminal-luxe .ag-pinned-left-cols-container {
+  border-right: 1px solid var(--color-copper-500);
+}
+
+/* Sort indicator */
+.ag-theme-terminal-luxe .ag-sort-indicator-icon {
+  color: var(--color-copper-400);
+}
+
+/* Filter icon */
+.ag-theme-terminal-luxe .ag-header-icon {
+  color: var(--color-noir-400);
+}
+
+.ag-theme-terminal-luxe .ag-header-icon:hover {
+  color: var(--color-copper-400);
+}
+
+/* P&L cells */
+.ag-theme-terminal-luxe .pnl-cell-positive {
+  color: var(--color-profit-400);
+  font-weight: 500;
+}
+
+.ag-theme-terminal-luxe .pnl-cell-negative {
+  color: var(--color-loss-400);
+  font-weight: 500;
+}
+
+/* Account indicator cell */
+.ag-theme-terminal-luxe .account-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Row grouping */
+.ag-theme-terminal-luxe .ag-row-group {
+  background: linear-gradient(90deg, var(--color-noir-800) 0%, var(--color-noir-900) 100%);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.ag-theme-terminal-luxe .ag-group-expanded,
+.ag-theme-terminal-luxe .ag-group-contracted {
+  color: var(--color-copper-400);
+}
+
+/* Loading overlay */
+.ag-theme-terminal-luxe .ag-overlay-loading-wrapper {
+  background: rgba(8, 8, 9, 0.9);
+}
+
+.ag-theme-terminal-luxe .ag-overlay-loading-center {
+  color: var(--color-copper-400);
+  font-family: var(--font-sans);
+}
+
+/* ============================================================================
+   DENSITY MODES
+   ============================================================================ */
+
+.density-comfortable .ag-theme-terminal-luxe {
+  --ag-row-height: 40px;
+  --ag-header-height: 44px;
+  --ag-font-size: 13px;
+}
+
+.density-compact .ag-theme-terminal-luxe {
+  --ag-row-height: 32px;
+  --ag-header-height: 36px;
+  --ag-font-size: 12px;
+}
+
+.density-dense .ag-theme-terminal-luxe {
+  --ag-row-height: 26px;
+  --ag-header-height: 30px;
+  --ag-font-size: 11px;
+  --ag-cell-horizontal-padding: 8px;
+}
+
+/* Dense mode scrollbars */
+.density-dense ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.density-dense ::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+}
+
+/* ============================================================================
+   CARD STYLES
+   ============================================================================ */
+
+.card-luxe {
+  background: var(--color-noir-900);
+  border: 1px solid var(--color-noir-700);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-luxe::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-copper-500), transparent);
+  opacity: 0.5;
+}
+
+.card-luxe-hero {
+  background: linear-gradient(135deg, var(--color-noir-900) 0%, var(--color-noir-800) 100%);
+  border: 1px solid var(--color-noir-600);
+}
+
+.card-luxe-hero::before {
+  height: 2px;
+  opacity: 1;
+}
+
+/* ============================================================================
+   BUTTON STYLES
+   ============================================================================ */
+
+.btn-luxe {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-luxe-primary {
+  background: linear-gradient(135deg, var(--color-copper-500) 0%, var(--color-copper-400) 100%);
+  color: var(--color-noir-950);
+  border: none;
+}
+
+.btn-luxe-primary:hover {
+  background: linear-gradient(135deg, var(--color-copper-400) 0%, var(--color-copper-300) 100%);
+  box-shadow: 0 4px 20px rgba(184, 115, 51, 0.3);
+}
+
+.btn-luxe-secondary {
+  background: transparent;
+  color: var(--color-noir-100);
+  border: 1px solid var(--color-noir-600);
+}
+
+.btn-luxe-secondary:hover {
+  border-color: var(--color-copper-500);
+  color: var(--color-copper-400);
+}
+
+.btn-luxe-ghost {
+  background: transparent;
+  color: var(--color-noir-300);
+  border: none;
+}
+
+.btn-luxe-ghost:hover {
+  color: var(--color-copper-400);
+  background: rgba(184, 115, 51, 0.1);
+}
+
+/* ============================================================================
+   BADGE STYLES
+   ============================================================================ */
+
+.badge-luxe {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-copper {
+  background: rgba(184, 115, 51, 0.2);
+  color: var(--color-copper-300);
+  border: 1px solid rgba(184, 115, 51, 0.3);
+}
+
+.badge-profit {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-profit-300);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.badge-loss {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-loss-300);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.badge-neutral {
+  background: var(--color-noir-800);
+  color: var(--color-noir-300);
+  border: 1px solid var(--color-noir-700);
+}
+
+/* YES/NO Trading Badges */
+.badge-yes {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-profit-400);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-no {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-loss-400);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ============================================================================
+   SIDEBAR STYLES
+   ============================================================================ */
+
+.sidebar-luxe {
+  background: var(--color-noir-950);
+  border-right: 1px solid var(--color-noir-800);
+  position: relative;
+}
+
+.sidebar-luxe::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-copper-500) 0%, var(--color-copper-600) 50%, transparent 100%);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  color: var(--color-noir-300);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.sidebar-link:hover {
+  color: var(--color-noir-100);
+  background: rgba(184, 115, 51, 0.08);
+}
+
+.sidebar-link-active {
+  color: var(--color-copper-400);
+  background: rgba(184, 115, 51, 0.12);
+}
+
+.sidebar-link-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background: var(--color-copper-400);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ============================================================================
+   TOOLTIP STYLES
+   ============================================================================ */
+
+.tooltip-luxe {
+  background: var(--color-noir-800);
+  border: 1px solid var(--color-noir-600);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-noir-100);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================================
+   LOADING STATES
+   ============================================================================ */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-luxe {
+  background: linear-gradient(
+    90deg,
+    var(--color-noir-800) 0%,
+    var(--color-noir-700) 50%,
+    var(--color-noir-800) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Loading spinner */
+@keyframes spin-luxe {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-luxe {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-noir-700);
+  border-top-color: var(--color-copper-400);
+  border-radius: 50%;
+  animation: spin-luxe 0.8s linear infinite;
+}
+
+/* Logo pulse */
+@keyframes logo-pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px var(--color-copper-400));
+  }
+  50% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 20px var(--color-copper-400));
+  }
+}
+
+.logo-loading {
+  animation: logo-pulse 2s ease-in-out infinite;
+}
+
+/* ============================================================================
+   RESPONSIVE UTILITIES
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .text-display-xl {
+    font-size: 2rem;
+  }
+
+  .text-display-lg {
+    font-size: 1.5rem;
+  }
+
+  .text-mono-xl {
+    font-size: 1.75rem;
+  }
+
+  .text-mono-lg {
+    font-size: 1.25rem;
+  }
+
+  .card-luxe {
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ============================================================================
+   CHART THEME OVERRIDES
+   ============================================================================ */
+
+/* Lightweight Charts */
+.tv-lightweight-charts {
+  font-family: var(--font-mono) !important;
+}
+
+/* Recharts */
+.recharts-cartesian-axis-tick-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--color-noir-400);
+}
+
+.recharts-legend-item-text {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-noir-300) !important;
+}
+
+.recharts-tooltip-wrapper {
+  font-family: var(--font-mono);
+}
+
+/* ============================================================================
+   FORM ELEMENTS
+   ============================================================================ */
+
+.input-luxe {
+  background: var(--color-noir-800);
+  border: 1px solid var(--color-noir-600);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-noir-100);
+  transition: all 0.2s ease;
+}
+
+.input-luxe::placeholder {
+  color: var(--color-noir-500);
+}
+
+.input-luxe:focus {
+  outline: none;
+  border-color: var(--color-copper-500);
+  box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.15);
+}
+
+.input-luxe:hover:not(:focus) {
+  border-color: var(--color-noir-500);
+}
+
+/* Select */
+.select-luxe {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a5e66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 40px;
+}
+
+/* ============================================================================
+   DIVIDERS
+   ============================================================================ */
+
+.divider-luxe {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-noir-600), transparent);
+}
+
+.divider-copper {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-copper-500), transparent);
+}
+
+.divider-vertical {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--color-noir-600), transparent);
+}
+
+/* Copper dot divider */
+.divider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.divider-dots::before,
+.divider-dots::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-noir-700);
+}
+
+.divider-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-copper-500);
+}
+
+/* ============================================================================
+   UTILITIES
+   ============================================================================ */
+
+.copper-accent {
+  color: var(--color-copper-400);
+}
+
+.copper-accent-hover:hover {
+  color: var(--color-copper-300);
+}
+
+.text-muted {
+  color: var(--color-noir-400);
+}
+
+.bg-elevated {
+  background: var(--color-noir-800);
+}
+
+.border-subtle {
+  border-color: var(--color-noir-700);
+}
+
+/* Geometric corner accents */
+.corner-accent {
+  position: relative;
+}
+
+.corner-accent::before,
+.corner-accent::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-copper-500);
+}
+
+.corner-accent::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-accent::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
