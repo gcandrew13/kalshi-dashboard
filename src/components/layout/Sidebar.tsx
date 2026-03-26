@@ -54,6 +54,15 @@ const navItems = [
     ),
   },
   {
+    href: "/ev-bets",
+    label: "+EV Bets",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 3L12.5 8.5L18 9.5L14 13.5L15 19L10 16L5 19L6 13.5L2 9.5L7.5 8.5L10 3Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    ),
+  },
+  {
     href: "/settings",
     label: "Settings",
     icon: (

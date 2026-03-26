@@ -3,6 +3,7 @@
 import { useEffect, useCallback, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
+import { propProfessorApi } from "@/lib/propprofessor-api";
 import { useDashboardStore } from "@/stores/dashboardStore";
 import { useWebSocketStore } from "@/stores/websocketStore";
 import { WSMessage, Fill, Order, FillsResponse, OrdersResponse } from "@/lib/kalshi-types";
@@ -117,6 +118,21 @@ export function useKalshiWebSocket() {
             // Batches rapid fills to avoid multiple refetches
             invalidatePositionsDebounced();
             invalidateBalanceDebounced();
+
+            // Trigger PropProfessor fill context fetch for edge retention analysis
+            propProfessorApi.fillContext.trigger(
+              fill.fill_id,
+              fill.account_id,
+              fill.ticker,
+              fill.created_time,
+              fill.price,
+              fill.side,
+              fill.action
+            ).catch((err) => {
+              // Silently ignore errors - fill context is optional
+              console.debug("[PP] Fill context trigger failed:", err.message);
+            });
+
             break;
           }
 

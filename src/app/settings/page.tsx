@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { StatusDot } from "@/components/ui/StatusDot";
 import { useDashboardStore } from "@/stores/dashboardStore";
 import { useDensityStore } from "@/stores/densityStore";
+import { useEVSettingsStore } from "@/stores/evSettingsStore";
+import { AVAILABLE_LEAGUES, AVAILABLE_MARKET_TYPES } from "@/lib/propprofessor-types";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -64,6 +66,7 @@ function SettingSection({
 export default function SettingsPage() {
   const { wsConnected } = useDashboardStore();
   const { density, setDensity } = useDensityStore();
+  const evSettings = useEVSettingsStore();
 
   // Map websocket status
   const connectionStatus = wsConnected ? "live" as const : "offline" as const;
@@ -134,6 +137,156 @@ export default function SettingsPage() {
               </span>
             </button>
           ))}
+        </div>
+      </SettingSection>
+
+      {/* +EV Settings */}
+      <SettingSection
+        title="+EV Betting Settings"
+        description="Configure filters for +EV opportunity scanning"
+      >
+        <div className="space-y-4">
+          {/* Leagues */}
+          <div>
+            <span className="text-xs text-noir-400 mb-2 block">Enabled Leagues</span>
+            <div className="flex flex-wrap gap-1.5">
+              {AVAILABLE_LEAGUES.map((league) => (
+                <button
+                  key={league}
+                  onClick={() => evSettings.toggleLeague(league)}
+                  className={cn(
+                    "px-2.5 py-1 rounded text-xs font-medium transition-all",
+                    evSettings.enabledLeagues.includes(league)
+                      ? "bg-copper-500/20 text-copper-400 border border-copper-500/30"
+                      : "bg-noir-800/50 text-noir-400 border border-noir-700 hover:border-noir-600"
+                  )}
+                >
+                  {league}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* EV Range */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <span className="text-xs text-noir-400 mb-1.5 block">Min EV %</span>
+              <input
+                type="number"
+                value={evSettings.minEV}
+                onChange={(e) => evSettings.setMinEV(parseFloat(e.target.value) || 0)}
+                min={0}
+                max={100}
+                step={0.5}
+                className={cn(
+                  "w-full px-3 py-2 rounded-lg text-sm",
+                  "bg-noir-800/50 border border-noir-700",
+                  "text-noir-200 placeholder-noir-500",
+                  "focus:outline-none focus:border-copper-500/50"
+                )}
+              />
+            </div>
+            <div>
+              <span className="text-xs text-noir-400 mb-1.5 block">Max EV %</span>
+              <input
+                type="number"
+                value={evSettings.maxEV}
+                onChange={(e) => evSettings.setMaxEV(parseFloat(e.target.value) || 100)}
+                min={0}
+                max={100}
+                step={0.5}
+                className={cn(
+                  "w-full px-3 py-2 rounded-lg text-sm",
+                  "bg-noir-800/50 border border-noir-700",
+                  "text-noir-200 placeholder-noir-500",
+                  "focus:outline-none focus:border-copper-500/50"
+                )}
+              />
+            </div>
+          </div>
+
+          {/* Odds Range */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <span className="text-xs text-noir-400 mb-1.5 block">Min Odds</span>
+              <input
+                type="number"
+                value={evSettings.minOdds}
+                onChange={(e) => evSettings.setMinOdds(parseInt(e.target.value) || -500)}
+                step={10}
+                className={cn(
+                  "w-full px-3 py-2 rounded-lg text-sm",
+                  "bg-noir-800/50 border border-noir-700",
+                  "text-noir-200 placeholder-noir-500",
+                  "focus:outline-none focus:border-copper-500/50"
+                )}
+              />
+            </div>
+            <div>
+              <span className="text-xs text-noir-400 mb-1.5 block">Max Odds</span>
+              <input
+                type="number"
+                value={evSettings.maxOdds}
+                onChange={(e) => evSettings.setMaxOdds(parseInt(e.target.value) || 500)}
+                step={10}
+                className={cn(
+                  "w-full px-3 py-2 rounded-lg text-sm",
+                  "bg-noir-800/50 border border-noir-700",
+                  "text-noir-200 placeholder-noir-500",
+                  "focus:outline-none focus:border-copper-500/50"
+                )}
+              />
+            </div>
+          </div>
+
+          {/* Market Types */}
+          <div>
+            <span className="text-xs text-noir-400 mb-2 block">Enabled Market Types</span>
+            <div className="flex flex-wrap gap-1.5">
+              {AVAILABLE_MARKET_TYPES.map((type) => (
+                <button
+                  key={type}
+                  onClick={() => evSettings.toggleMarketType(type)}
+                  className={cn(
+                    "px-2.5 py-1 rounded text-xs font-medium transition-all capitalize",
+                    evSettings.enabledMarketTypes.includes(type)
+                      ? "bg-copper-500/20 text-copper-400 border border-copper-500/30"
+                      : "bg-noir-800/50 text-noir-400 border border-noir-700 hover:border-noir-600"
+                  )}
+                >
+                  {type.replace("_", " ")}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Refresh Interval */}
+          <div>
+            <span className="text-xs text-noir-400 mb-1.5 block">Refresh Interval (seconds)</span>
+            <input
+              type="number"
+              value={evSettings.refreshIntervalSeconds}
+              onChange={(e) => evSettings.setRefreshInterval(parseInt(e.target.value) || 5)}
+              min={1}
+              max={60}
+              step={1}
+              className={cn(
+                "w-full px-3 py-2 rounded-lg text-sm",
+                "bg-noir-800/50 border border-noir-700",
+                "text-noir-200 placeholder-noir-500",
+                "focus:outline-none focus:border-copper-500/50"
+              )}
+            />
+          </div>
+
+          {/* Reset Button */}
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => evSettings.resetToDefaults()}
+          >
+            Reset to Defaults
+          </Button>
         </div>
       </SettingSection>
 

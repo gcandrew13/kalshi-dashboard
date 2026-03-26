@@ -11,6 +11,7 @@ import { StatusDot } from "@/components/ui/StatusDot";
 import { usePositions } from "@/hooks/usePositions";
 import { formatCurrency } from "@/lib/utils";
 import { calculateUnrealizedPnL, Position } from "@/lib/kalshi-types";
+import { CrossBookOdds } from "@/components/cross-book";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -362,6 +363,11 @@ export default function PositionsPage() {
                         Last <SortIcon column="lastPrice" />
                       </button>
                     </th>
+                    <th className="px-3 py-2.5 text-center">
+                      <span className="text-[10px] uppercase tracking-wider text-noir-400">
+                        Sharp Odds
+                      </span>
+                    </th>
                     <th className="px-3 py-2.5 text-right">
                       <button
                         onClick={() => handleSort("mktValue")}
@@ -434,6 +440,10 @@ export default function PositionsPage() {
                       {/* Last Price */}
                       <td className="px-3 py-2.5 text-right text-copper-400 tabular-nums">
                         {position.position > 0 ? position.last_price : (100 - position.last_price)}¢
+                      </td>
+                      {/* Sharp Odds (Cross-Book) */}
+                      <td className="px-3 py-2.5">
+                        <CrossBookOdds ticker={position.ticker} compact />
                       </td>
                       {/* Market Value */}
                       <td className="px-3 py-2.5 text-right text-noir-200 tabular-nums">

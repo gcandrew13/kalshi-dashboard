@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useFills } from "@/hooks/useFills";
+import { FillContextBadge } from "@/components/fill-context";
 import { useFilterStore, DateRangePreset } from "@/stores/filterStore";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
@@ -310,6 +311,16 @@ export default function FillsPage() {
                       )}
                     </div>
                   </div>
+
+                  {/* Fill Context Badge */}
+                  {fill.fill_id && (
+                    <div className="flex items-center">
+                      <FillContextBadge
+                        fillId={fill.fill_id}
+                        accountId={fill.account_id}
+                      />
+                    </div>
+                  )}
 
                   {/* Total cost */}
                   <div className="text-right">
